@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import Hero from "../components/Hero";
 import Button from "../components/Button";
-import { Phone, Mail, MapPin } from "lucide-react";
+import { Phone, Mail, MapPin, Instagram } from "lucide-react";
 
 function GoogleMapSection() {
   return (
@@ -98,47 +98,43 @@ export default function Contact() {
           <h2 className="text-4xl md:text-5xl uppercase tracking-tight mb-8 mt-4">GET IN TOUCH</h2>
           <p className="text-xs uppercase tracking-[0.3em] text-white/50 mb-20">Have questions? Get in touch with us today.</p>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-4xl mx-auto">
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="group flex flex-col items-center"
-            >
-              <div className="w-16 h-16 border border-white/10 rounded-full flex items-center justify-center mb-6 group-hover:border-gold transition-colors duration-500">
-                <Phone className="text-gold" size={20} />
-              </div>
-              <p className="text-[10px] uppercase tracking-[0.2em] text-white/80">905-582-6007</p>
-            </motion.div>
-            
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              viewport={{ once: true }}
-              className="group flex flex-col items-center"
-            >
-              <div className="w-16 h-16 border border-white/10 rounded-full flex items-center justify-center mb-6 group-hover:border-gold transition-colors duration-500">
-                <Mail className="text-gold" size={20} />
-              </div>
-              <p className="text-[10px] uppercase tracking-[0.2em] text-white/80 lowercase">info@trafalgarbarbershop.com</p>
-            </motion.div>
-
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              viewport={{ once: true }}
-              className="group flex flex-col items-center"
-            >
-              <div className="w-16 h-16 border border-white/10 rounded-full flex items-center justify-center mb-6 group-hover:border-gold transition-colors duration-500">
-                <MapPin className="text-gold" size={20} />
-              </div>
-              <p className="text-[10px] uppercase tracking-[0.2em] text-white/80 leading-relaxed">
-                1289 Marlborough Court, Suite 13<br />
-                Oakville, On. L6H 2R9
-              </p>
-            </motion.div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+            {[
+              { icon: Phone, title: "Phone", value: "905-582-6007", link: "tel:905-582-6007", delay: 0 },
+              { icon: Mail, title: "Email", value: "info@trafalgarbarbershop.com", delay: 0.1, lower: true },
+              { icon: MapPin, title: "Address", value: <>1289 Marlborough Court, Suite 13<br />Oakville, On. L6H 2R9</>, delay: 0.2 },
+              { icon: Instagram, title: "Social", value: "@trafalgarbarbershop", link: "https://www.instagram.com/trafalgarbarbershop/", delay: 0.3 }
+            ].map((item, idx) => (
+              <motion.div 
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: item.delay }}
+                viewport={{ once: true }}
+                className="group relative"
+              >
+                <div className="bg-[#0a0a0a] border border-white/5 p-8 h-full flex flex-col items-center hover:border-gold/30 transition-all duration-500 hover:-translate-y-2">
+                  <div className="w-12 h-12 border border-gold/20 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
+                    <item.icon className="text-gold" size={18} />
+                  </div>
+                  <h4 className="text-[9px] uppercase tracking-[0.4em] text-gold/40 mb-3 font-semibold">{item.title}</h4>
+                  {item.link ? (
+                    <a 
+                      href={item.link}
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="text-[10px] uppercase tracking-[0.2em] text-white/80 hover:text-white transition-colors"
+                    >
+                      {item.value}
+                    </a>
+                  ) : (
+                    <p className={`text-[10px] uppercase tracking-[0.2em] text-white/80 leading-relaxed ${item.lower ? 'lowercase' : ''}`}>
+                      {item.value}
+                    </p>
+                  )}
+                </div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>

@@ -2,7 +2,7 @@ import { motion } from "motion/react";
 import Hero from "../components/Hero";
 import Button from "../components/Button";
 import Logo from "../components/Logo";
-import { Scissors, Wind, Clock, UserCheck, Droplets } from "lucide-react";
+import { Scissors, Wind, Clock, UserCheck, Droplets, Instagram } from "lucide-react";
 
 export default function Home() {
   const images = {
@@ -23,18 +23,29 @@ export default function Home() {
 
       {/* Info Bar */}
       <section className="bg-black py-16 border-b border-white/5">
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+        <div className="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
           <div>
             <h4 className="text-gold text-[10px] uppercase tracking-[0.3em] font-medium mb-4">Address</h4>
             <p className="text-[10px] uppercase tracking-[0.2em] text-white/70">1289 Marlborough Court, Suite 13<br />Oakville, On. L6H 2R9</p>
           </div>
           <div>
             <h4 className="text-gold text-[10px] uppercase tracking-[0.3em] font-medium mb-4">Phone</h4>
-            <p className="text-[10px] uppercase tracking-[0.2em] text-white/70">905-582-6007</p>
+            <a href="tel:905-582-6007" className="text-[10px] uppercase tracking-[0.2em] text-white/70 hover:text-gold transition-colors">905-582-6007</a>
           </div>
           <div>
             <h4 className="text-gold text-[10px] uppercase tracking-[0.3em] font-medium mb-4">Email</h4>
             <p className="text-[10px] uppercase tracking-[0.2em] text-white/70">info@trafalgarbarbershop.com</p>
+          </div>
+          <div>
+            <h4 className="text-gold text-[10px] uppercase tracking-[0.3em] font-medium mb-4">Social</h4>
+            <a 
+              href="https://www.instagram.com/trafalgarbarbershop/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-white/70 hover:text-gold transition-colors inline-block"
+            >
+              <Instagram size={20} />
+            </a>
           </div>
         </div>
       </section>
